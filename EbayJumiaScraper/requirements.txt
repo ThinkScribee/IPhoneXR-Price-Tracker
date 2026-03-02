@@ -1,0 +1,8 @@
+scrapy==2.14.1
+scrapy-playwright==0.0.40
+playwright==1.49.1
+requests==2.32.3
+mysql-connector-python==9.1.0
+streamlit==1.31.0
+pandas==2.2.0
+plotly==5.18.0
