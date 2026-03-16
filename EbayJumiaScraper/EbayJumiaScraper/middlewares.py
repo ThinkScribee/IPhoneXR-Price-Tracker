@@ -144,21 +144,4 @@ class ScrapeOpsFakeBrowserHeaderAgentMiddleWare:
         for header_key, header_value in random_headers.items():
             request.headers[header_key] = header_value
             request.headers['accept-encoding'] = 'gzip, deflate'
-        print("<---------------New Headers Attached------------------->")
-        print(random_headers)
-
-
-class ScrapeOpsProxyMiddleware:
-    @classmethod
-    def from_crawler(cls, crawler):
-        return cls(crawler.settings)
-
-    def __init__(self, settings):
-        self.scrapeops_api_key = settings.get("SCRAPEOPS_API_KEY")
-        self.scrapeops_proxy_enabled = settings.get("SCRAPEOPS_PROXY_ENABLED", True)
-
-    def process_request(self, request, spider):
-        if self.scrapeops_proxy_enabled and self.scrapeops_api_key:
-            proxy_url = f"http://scrapeops:{self.scrapeops_api_key}@residential-proxy.scrapeops.io:8181"
-            request.meta["proxy"] = proxy_url
-            spider.logger.info(f"Using ScrapeOps proxy for: {request.url}")
+       

@@ -6,7 +6,7 @@ from playwright_stealth import Stealth
 class WalmartSpiderSpider(scrapy.Spider):
     name = "walmart_spider"
     allowed_domains = ["walmart.com"]
-    start_urls = ["https://walmart.com"]
+    start_urls = ["https://ji.com"]
 
     def __init__(self, query="Iphone XR", *args, **kwargs):
         super().__init__(*args, **kwargs)
